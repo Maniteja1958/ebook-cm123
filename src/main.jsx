@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BrowserRouter,Routes,Route,Link,useParams} from 'react-router-dom'
-import {db,cover,money} from './lib'
+import {db,cover,money,useUser} from './lib'
 import Admin from './admin'
 import Account,{Login} from './account'
 import Actions from './actions'
@@ -29,5 +29,9 @@ function Book(){const{slug}=useParams(),[b,set]=useState()
  useEffect(()=>{db.from('ebooks').select('*,ebook_categories(name)').eq('slug',slug).eq('status','published').maybeSingle().then(({data})=>set(data))},[slug])
  return b===undefined?<p>Loading…</p>:b?<Detail b={b} src={cover(b.cover_path)}><Actions b={b}/></Detail>:<p>Ebook not found.</p>}
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><header className="mx-auto flex max-w-5xl justify-between p-4"><Link to="/" className="font-serif text-2xl">Bookstore</Link><nav className="space-x-4"><Link to="/account">My account</Link><Link to="/admin">Admin</Link></nav></header>
+function AdminLink(){const user=useUser(),[admin,setAdmin]=useState(false)
+ useEffect(()=>{setAdmin(false);if(user)db.from('profiles').select('role').eq('id',user.id).single().then(({data})=>setAdmin(data?.role==='admin'))},[user?.id])
+ return admin?<Link to="/admin">Admin</Link>:null}
+
+createRoot(document.getElementById('root')).render(<BrowserRouter><header className="mx-auto flex max-w-5xl justify-between p-4"><Link to="/" className="font-serif text-2xl">Bookstore</Link><nav className="space-x-4"><Link to="/account">My account</Link><AdminLink/></nav></header>
 <main className="mx-auto max-w-5xl p-4"><Routes><Route path="/" element={<Store/>}/><Route path="/book/:slug" element={<Book/>}/><Route path="/account" element={<Account/>}/><Route path="/login" element={<Account/>}/><Route path="/admin" element={<Admin/>}/></Routes></main></BrowserRouter>)
