@@ -1,0 +1,12 @@
+begin;
+drop policy bought on ebooks;
+drop policy buyer_download on storage.objects;
+drop policy add on reviews;
+drop policy edit on reviews;
+create policy add on reviews for insert with check(user_id=auth.uid() and active());
+create policy edit on reviews for update using(user_id=auth.uid()) with check(user_id=auth.uid() and active());
+drop function owns(uuid);
+drop table purchases;
+alter table ebooks add pdf_public boolean not null default false;
+create policy public_pdf on storage.objects for select using(bucket_id='books' and exists(select 1 from public.ebooks e where e.pdf_path=objects.name and e.pdf_public and e.status='published'));
+commit;
