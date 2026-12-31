@@ -1,6 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
 @import "tailwindcss";
-body{background:#faf7f2;color:#1f2a24}
-@media(prefers-color-scheme:dark){body{background:#141a17;color:#ece8df}select option{background:#141a17}}
-.field{width:100%;border:1px solid #8886;border-radius:.5rem;padding:.55rem .75rem}
-.btn{display:inline-block;background:#1f6f50;color:#fff;border-radius:.5rem;padding:.55rem 1.2rem}
+@theme{--font-serif:'Playfair Display',Georgia,serif}
+body{background:#17163a;color:#f4efe6;color-scheme:dark}
+select option{background:#17163a}
+.field{width:100%;border:1px solid #ffffff33;background:#ffffff12;border-radius:.5rem;padding:.55rem .75rem}
+.btn{display:inline-block;background:#f0b357;color:#17163a;font-weight:600;border-radius:.5rem;padding:.55rem 1.2rem}
 button{cursor:pointer}button:disabled{opacity:.5}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 4vw;background:#141433;border-bottom:1px solid #ffffff22}
+header nav{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.9rem}
+header input{flex:1;min-width:200px;max-width:370px;border:1px solid #ffffff33;border-radius:.4rem;background:#ffffff12;padding:.45rem .8rem}
+.brand{display:flex;gap:.5rem;align-items:center;font-family:'Playfair Display',serif;line-height:1.1}
+.brand img{width:46px}.brand b{display:block;font-size:1.3rem}.brand small{display:block;font:.7rem system-ui;opacity:.7}
+.brand i{background:#c99a52;border-radius:.4rem;padding:.4rem;font-style:normal}
+.hero{margin:-1rem calc(50% - 50vw) 0;min-height:652px;padding:20px 12px 30px;background:#17163a url(/hero.jpg) center top/1344px 652px no-repeat;text-align:center}
+.hero h1{font:700 clamp(1.7rem,4vw,2.6rem) 'Playfair Display',serif}
+.rule{width:330px;max-width:80%;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#f0b357,transparent)}
+.card{max-width:376px;margin:78px auto 0;padding:20px;border-radius:14px;background:#efe3eae0;backdrop-filter:blur(14px);color:#17132b;text-align:left;font-size:.85rem}
+.card h2{text-align:center;font-size:1.4rem;font-weight:700}.sub{text-align:center;margin:6px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:10px 0}.tabs button{padding:8px;border-bottom:1px solid #0002;opacity:.55}.tabs [aria-pressed=true]{opacity:1;border-bottom:2px solid #17132b;font-weight:600}
+.card label{display:block;font-weight:600;margin:8px 0 3px}.card input:not([type=checkbox]){width:100%;background:#fff;border:1px solid #0002;border-radius:6px;padding:6px 10px}
+.row{display:flex;justify-content:space-between;align-items:end}.row button{font-size:.75rem;font-weight:600}
+.pw{position:relative}.pw button{position:absolute;right:10px;top:7px;font-size:.75rem}
+.card .keep{font-weight:400;margin:10px 0}
+.go{width:100%;background:#11132b;color:#fff;border-radius:6px;padding:8px;font-weight:600}
+.or{text-align:center;opacity:.6;margin:12px 0}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.social button{background:#fff;border:1px solid #0002;border-radius:6px;padding:7px;font-weight:600}

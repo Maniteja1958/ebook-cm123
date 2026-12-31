@@ -2,18 +2,24 @@ import React,{useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {db,must,useUser} from './lib'
 
-export function Login(){const[msg,setMsg]=useState('')
- const redirectTo=location.origin+'/account'
- const show=(error,ok='')=>setMsg(error?.message||ok)
- async function submit(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),mode=e.nativeEvent.submitter.value
-  if(mode==='up'){const{error}=await db.auth.signUp({...f,options:{emailRedirectTo:redirectTo}});show(error,'Check your email to verify.')}
-  else{const{error}=await db.auth.signInWithPassword(f);show(error)}}
- return <div className="mx-auto max-w-sm space-y-3">
-  {[['google','Google'],['facebook','Facebook'],['github','GitHub'],['azure','Microsoft']].map(([p,n])=><button key={p} className="field" onClick={async()=>show((await db.auth.signInWithOAuth({provider:p,options:{redirectTo,scopes:p==='azure'?'email':undefined}})).error)}>Continue with {n}</button>)}
-  <button className="field" disabled>Instagram (unavailable)</button>
-  <form onSubmit={submit} className="space-y-3"><input id="email" className="field" name="email" type="email" placeholder="Email" required/><input className="field" name="password" type="password" placeholder="Password" minLength={8} required/>
-  <button className="btn" value="in">Log in</button> <button value="up">Register</button></form>
-  <button onClick={async()=>{const email=document.getElementById('email').value;if(!email)return setMsg('Enter your email first.');show((await db.auth.resetPasswordForEmail(email,{redirectTo})).error,'Reset link sent.')}}>Forgot password?</button><p role="status">{msg}</p></div>}
+export function Login(){const[msg,setMsg]=useState(''),[up,setUp]=useState(false),[see,setSee]=useState(false),[keep,setKeep]=useState(true),[email,setEmail]=useState('')
+ const redirectTo=location.origin+'/account',show=(e,ok='')=>setMsg(e?.message||ok)
+ async function submit(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));localStorage.setItem('keep',keep?'1':'0')
+  if(up){const{data,error}=await db.auth.signUp({...f,options:{emailRedirectTo:redirectTo}});show(error,data.session?'':'Check your email to verify.')}
+  else show((await db.auth.signInWithPassword(f)).error)}
+ const social=async p=>{localStorage.setItem('keep',keep?'1':'0');show((await db.auth.signInWithOAuth({provider:p,options:{redirectTo}})).error)}
+ return <div className="hero"><h1>Discover eBook Genres & Formats</h1><div className="rule"/>
+ <div className="card"><h2>Welcome</h2><p className="sub">Sign in to access your digital library, categories, and reading stats.</p>
+  <div className="tabs">{[['Sign In',false],['Create Account',true]].map(([t,v])=><button key={t} type="button" aria-pressed={up===v} onClick={()=>{setUp(v);setMsg('')}}>{t}</button>)}</div>
+  <form onSubmit={submit}><label htmlFor="em">Email Address</label><input id="em" name="email" type="email" required placeholder="enter your email address" value={email} onChange={e=>setEmail(e.target.value)}/>
+   <div className="row"><label htmlFor="pw">Password</label><button type="button" onClick={async()=>email?show((await db.auth.resetPasswordForEmail(email,{redirectTo})).error,'Reset link sent.'):setMsg('Enter your email first.')}>Forgot Password?</button></div>
+   <div className="pw"><input id="pw" name="password" type={see?'text':'password'} required minLength={8} placeholder="••••••••••••"/><button type="button" onClick={()=>setSee(!see)}>{see?'Hide':'Show'}</button></div>
+   <label className="keep"><input type="checkbox" checked={keep} onChange={e=>setKeep(e.target.checked)}/> Keep me signed in on this device</label>
+   <button className="go">{up?'Create Account':'Sign In'}</button></form>
+  <div className="or">or continue with</div>
+  <div className="social"><button onClick={()=>social('facebook')}>Facebook</button><button onClick={()=>social('google')}>Google</button><button onClick={()=>setMsg('Instagram sign-in is not available yet.')}>Instagram</button></div>
+  <p className="sub">{up?'Already have an account? ':'New to PageWise? '}<button type="button" onClick={()=>setUp(!up)}><b>{up?'Sign In':'Create Account'}</b></button></p>
+  <p role="status" className="sub">{msg}</p></div></div>}
 
 export default function Account(){const user=useUser(),[d,setD]=useState(),[ids,setIds]=useState([]),[msg,setMsg]=useState(''),[pw,setPw]=useState('')
  const load=async()=>{try{
